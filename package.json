@@ -1,0 +1,58 @@
+{
+  "name": "lineup-md",
+  "version": "0.1.0",
+  "description": "Give your agent the squad, get lineup cards and a formation sheet to print. Agent skill and zero-dependency Node CLI.",
+  "type": "module",
+  "bin": {
+    "lineup-md": "cli/lineup-md.mjs"
+  },
+  "files": [
+    "cli",
+    "schema",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "skill-kit check",
+    "print-check": "skill-kit print-check",
+    "site": "node scripts/build-site.mjs",
+    "og": "skill-kit og",
+    "shots": "skill-kit shots"
+  },
+  "devDependencies": {
+    "skill-kit": "github:isatimur/skill-kit#v1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "lineup",
+    "team-sheet",
+    "formation",
+    "sports",
+    "print",
+    "html",
+    "pdf",
+    "agent-skill",
+    "claude-code",
+    "claude-skill",
+    "skills",
+    "cli"
+  ],
+  "author": "Timur Isachenko (https://github.com/isatimur)",
+  "homepage": "https://isatimur.github.io/lineup-md/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isatimur/lineup-md.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isatimur/lineup-md/issues"
+  },
+  "license": "MIT",
+  "skill-kit": {
+    "iconBg": "#ef5a06"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/lineup-md/main/schema/lineup-md.schema.json",
+  "team": "Marsh Hawks",
+  "season": "Spring 2027",
+  "coach": "Gus Treadwell",
+  "sport": "baseball",
+  "formation": "standard",
+  "players": [
+    {
+      "number": 2,
+      "name": "Pablo Ferreira",
+      "positions": [
+        "C"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Lucas Dray",
+      "positions": [
+        "2B"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Wyatt Kline",
+      "positions": [
+        "CF"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Hank Ostrow",
+      "positions": [
+        "1B"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Reggie Fox",
+      "positions": [
+        "SS"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Ty Brannigan",
+      "positions": [
+        "RF"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Diego Salas",
+      "positions": [
+        "3B"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Jonah Pike",
+      "positions": [
+        "P"
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Cal Marrow",
+      "positions": [
+        "LF"
+      ]
+    },
+    {
+      "number": 24,
+      "name": "Owen Tidwell",
+      "positions": [
+        "P",
+        "1B"
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Remy Castellan",
+      "positions": [
+        "LF",
+        "RF"
+      ]
+    },
+    {
+      "number": 30,
+      "name": "Nate Voss",
+      "positions": [
+        "C"
+      ]
+    },
+    {
+      "number": 33,
+      "name": "Abe Lindgren",
+      "positions": [
+        "2B",
+        "SS"
+      ]
+    },
+    {
+      "number": 41,
+      "name": "Seth Okafor",
+      "positions": [
+        "CF"
+      ]
+    }
+  ],
+  "starters": {
+    "P": 18,
+    "C": 2,
+    "1B": 9,
+    "2B": 4,
+    "SS": 11,
+    "3B": 16,
+    "LF": 21,
+    "CF": 7,
+    "RF": 13
+  },
+  "order": [
+    7,
+    4,
+    11,
+    9,
+    2,
+    16,
+    21,
+    13,
+    18
+  ],
+  "captain": 11,
+  "match": {
+    "opponent": "Fenwick Foxes",
+    "competition": "Regional League",
+    "date": "Sun 11 Apr 2027",
+    "kickoff": "13:00",
+    "venue": "Marsh Lane Diamond",
+    "home": true
+  },
+  "theme": "touchline",
+  "paper": "a4",
+  "lang": "en"
+}

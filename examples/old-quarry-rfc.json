@@ -1,0 +1,204 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/lineup-md/main/schema/lineup-md.schema.json",
+  "team": "Old Quarry RFC",
+  "season": "2026–27",
+  "coach": "Bernard Talbot",
+  "sport": "rugby",
+  "formation": "15s",
+  "players": [
+    {
+      "number": 1,
+      "name": "Gareth Pugh",
+      "positions": [
+        "LP"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Dylan Roper",
+      "positions": [
+        "HK"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Marcus Tull",
+      "positions": [
+        "TP"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Jack Harlow",
+      "positions": [
+        "LK"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Sione Faleolo",
+      "positions": [
+        "RK"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Rhys Penhale",
+      "positions": [
+        "BF"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Oli Crane",
+      "positions": [
+        "OF"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Kane Rutherford",
+      "positions": [
+        "N8"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Will Aspen",
+      "positions": [
+        "SH"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Fergus Blythe",
+      "positions": [
+        "FH"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Elijah Thorne",
+      "positions": [
+        "LW"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Tomos Gwynne",
+      "positions": [
+        "IC"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Archie Dunmore",
+      "positions": [
+        "OC"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Ravi Chauhan",
+      "positions": [
+        "RW"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Liam Corrigan",
+      "positions": [
+        "FB"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Stu Bellamy",
+      "positions": [
+        "HK"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Piers Dorrell",
+      "positions": [
+        "LP"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Kai Mataika",
+      "positions": [
+        "TP"
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Ben Ashdown",
+      "positions": [
+        "LK"
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Joe Weller",
+      "positions": [
+        "BF"
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Cam Hargreaves",
+      "positions": [
+        "SH"
+      ]
+    },
+    {
+      "number": 22,
+      "name": "Max Eldridge",
+      "positions": [
+        "FH"
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Noah Brightwell",
+      "positions": [
+        "OC"
+      ]
+    }
+  ],
+  "starters": {
+    "LP": 1,
+    "HK": 2,
+    "TP": 3,
+    "LK": 4,
+    "RK": 5,
+    "BF": 6,
+    "OF": 7,
+    "N8": 8,
+    "SH": 9,
+    "FH": 10,
+    "LW": 11,
+    "IC": 12,
+    "OC": 13,
+    "RW": 14,
+    "FB": 15
+  },
+  "captain": 8,
+  "match": {
+    "opponent": "Tamblin Pioneers",
+    "competition": "Shires Cup",
+    "date": "Sat 5 Dec 2026",
+    "kickoff": "14:30",
+    "venue": "The Quarry Ground",
+    "home": true
+  },
+  "tactics": [
+    "Pick and go inside the 22",
+    "Kick to the corners, chase hard"
+  ],
+  "theme": "touchline",
+  "paper": "a4",
+  "lang": "en"
+}

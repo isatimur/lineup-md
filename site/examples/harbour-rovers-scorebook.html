@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbour Rovers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dfe1dc;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+.defs{position:absolute;width:0;height:0}
+.card{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * var(--scale, 1) * 10pt);line-height:1.35;overflow-wrap:anywhere;
+  padding:3.4em 3.4em 3em;background:var(--bg,#fff);color:var(--ink,#111);font-family:var(--f-body,system-ui,sans-serif);
+  box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 36px rgba(0,0,0,.16)}
+.card ul,.card ol{list-style:none}
+.card-head{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:1.5em;padding-bottom:.8em;border-bottom:var(--head-rule,.28em solid var(--accent))}
+.hd-kicker{font-family:var(--f-head);font-size:.95em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.35em}
+.card-title{font-family:var(--f-head);font-weight:var(--h-weight,800);font-style:var(--h-style,normal);text-transform:var(--h-case,none);letter-spacing:var(--h-track,0);font-size:var(--h-size,3.4em);line-height:.95}
+.hd-side{text-align:end;flex:none}
+.hd-tag{font-family:var(--f-head);font-weight:700;font-size:1.05em;letter-spacing:.12em;text-transform:uppercase}
+.hd-formation{font-family:var(--f-num,var(--f-head));font-weight:800;font-size:2.3em;line-height:1;color:var(--accent)}
+.match{flex:none;display:flex;flex-wrap:wrap;gap:.2em 1.3em;margin-top:.7em;font-size:.95em;color:var(--muted)}
+.match span:first-child{color:var(--ink);font-weight:700}
+.card-body{flex:1 1 auto;min-height:0;margin-top:1em;display:flex;flex-direction:column;gap:1em;overflow:hidden}
+.f-grid{flex-direction:row;gap:1.6em}
+.f-pitch{position:relative;flex:1 1 0;min-width:0}
+.pitch{position:absolute;inset:0;width:100%;height:100%}
+.f-side{flex:0 0 17.5em;display:flex;flex-direction:column;gap:1em;min-height:0}
+.f-grid.wide{flex-direction:column}
+.wide .f-pitch{flex:1 1 0;min-height:0}
+.wide .f-side{flex:none;flex-direction:row;gap:1.6em}
+.wide .f-side .sec{flex:1 1 0;min-width:0}
+.wide .lu li{padding:.18em 0}
+.sec h2{font-family:var(--f-head);font-size:1.05em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border-bottom:.1em solid var(--rule);padding-bottom:.25em;margin-bottom:.35em}
+.sec.grow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.lu li{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;align-items:baseline;gap:.55em;padding:.36em 0;border-bottom:.06em solid var(--rule)}
+.lu .n,.bcards .n{font-family:var(--f-num,var(--f-head));font-weight:800;font-size:1.2em;text-align:end;line-height:1.1}
+.lu.bn li{padding:.22em 0;font-size:.92em}
+.ps{font-style:normal;color:var(--muted);font-size:.85em;letter-spacing:.06em}
+.cap{font-style:normal;display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:.68em;font-weight:800;padding:0 .4em;border-radius:1em;vertical-align:.12em;letter-spacing:0}
+.tx li{display:flex;align-items:center;gap:.6em;padding:.22em 0;font-family:var(--f-hand,var(--f-body));font-size:1.05em}
+.box{flex:none;width:.95em;height:.95em;border:.12em solid var(--ink);border-radius:.12em}
+
+.fld-bg{fill:var(--grass)}
+.fld-mow{fill:var(--grass2)}
+.fld-line{fill:none;stroke:var(--line);stroke-width:.5;stroke-linecap:round;stroke-linejoin:round}
+.fld-solid{fill:var(--line)}
+.fld-dirt{fill:var(--dirt,var(--grass2));stroke:none}
+.fld-grass-in{fill:var(--grass);stroke:none}
+.fld-net{stroke-width:1.1}
+.fld-dash{stroke-dasharray:2 2}
+.fld-red{stroke:var(--red,var(--line))}
+.fld-blue{stroke:var(--blue,var(--line))}
+.fld-crease{fill:var(--blue,var(--line));fill-opacity:.35}
+.fld-grain{display:none;fill:#000;mix-blend-mode:multiply;opacity:.4;pointer-events:none}
+.mk-disc{fill:var(--disc);stroke:var(--disc-ring);stroke-width:.55}
+.mk-n{fill:var(--disc-ink);font-family:var(--f-num,var(--f-head));font-weight:800}
+.mk-name{fill:var(--name-ink,#fff);font-family:var(--f-body);font-weight:700;paint-order:stroke;stroke:var(--grass);stroke-width:.9;stroke-linejoin:round}
+.mk-cap{fill:var(--accent);stroke:var(--disc-ring);stroke-width:.3}
+.mk-cap-t{fill:var(--accent-ink);font-family:var(--f-head);font-weight:800}
+.mk-serve{fill:none;stroke:var(--name-ink,#fff);stroke-width:.9;stroke-dasharray:2 1.4}
+
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--f-head);font-size:.82em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:start;color:var(--muted);padding:.3em .4em;border-bottom:.18em solid var(--ink)}
+td{padding:.3em .4em;border-bottom:.06em solid var(--rule);vertical-align:middle}
+td.n,td.o{font-family:var(--f-num,var(--f-head));font-weight:800;font-size:1.15em;text-align:end;width:2.6em}
+td.nm{font-weight:600}
+.cell{border-inline-start:.06em solid var(--rule)}
+.ord td{height:3.3em}
+.ord td.cell{width:2.6em}
+.ord th:not(:nth-child(-n+4)){text-align:center}
+.lines{flex:1;min-height:6em;margin-top:.2em;background:repeating-linear-gradient(to bottom,transparent 0,transparent 2.35em,var(--rule) 2.35em,var(--rule) 2.45em)}
+.bcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
+.bcards li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:.7em;align-items:center;padding:.55em .7em;border:.1em solid var(--rule);background:var(--panel,transparent);border-radius:var(--r,.3em)}
+.bcards .n{grid-row:1/3;font-size:2em;color:var(--accent)}
+.bcards .nm{font-weight:700;line-height:1.15}
+.bcards .ps{grid-column:2}
+.bcards li.none{display:block;grid-column:1/-1;color:var(--muted)}
+.log{flex:1;height:100%}
+.log td{height:2.9em}
+.log th:first-child,.log td:first-child{width:2.4em}
+.s-cols{display:grid;gap:2em;align-items:start}
+.s-cols.two{grid-template-columns:1fr 1fr;gap:1.6em}
+.rst td{height:2.35em}
+.rst td.cell{width:3.6em}
+.rst td.cell.wide{width:9em}
+.rst th:nth-child(4),.rst td.st{text-align:center;width:2.6em}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--accent)}
+.r-note{flex:none;font-size:.88em;color:var(--muted)}
+.r-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:1em 1.4em}
+.rot{display:flex;flex-direction:column;min-height:0;min-width:0}
+.rot figcaption{font-family:var(--f-head);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95em;color:var(--accent);margin-bottom:.3em}
+.rot .pitch{position:static;flex:1;min-height:0}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .card{box-shadow:none;break-after:page;page-break-after:always}
+  .card:last-of-type{break-after:auto;page-break-after:auto}
+}
+
+.theme-scorebook{--bg:#ffffff;--ink:#111;--muted:#555;--rule:#bdbdbd;--accent:#111;--accent-ink:#fff;--panel:transparent;
+  --grass:#ffffff;--grass2:#efefef;--line:#111;--disc:#ffffff;--disc-ink:#111;--disc-ring:#111;--name-ink:#111;
+  --f-head:"Special Elite","American Typewriter","Courier New",monospace;--f-body:"Courier Prime","Courier New",monospace;--f-num:"Courier Prime","Courier New",monospace;
+  --h-weight:400;--h-size:3em;--h-case:uppercase;--head-rule:.12em solid #111;--r:0}
+.theme-scorebook .hd-kicker{font-family:"Courier Prime",monospace;font-weight:700;letter-spacing:.2em;font-size:.8em}
+.theme-scorebook .hd-tag{font-weight:400;border-bottom:.1em solid #111}
+.theme-scorebook .hd-formation{font-weight:700;font-size:2em}
+.theme-scorebook .sec h2{font-weight:400;letter-spacing:.14em;color:#111;border-bottom:.1em solid #111}
+.theme-scorebook .lu .n,.theme-scorebook td.n,.theme-scorebook td.o{font-weight:700}
+.theme-scorebook th{font-weight:700;letter-spacing:.06em;color:#111}
+.theme-scorebook .fld-bg{stroke:#111;stroke-width:.5}
+.theme-scorebook .mk-n{font-weight:700}
+.theme-scorebook .mk-name{font-weight:700;stroke:#fff}
+.theme-scorebook .mk-disc{stroke-width:.7}
+.theme-scorebook .cap{background:#111}
+.theme-scorebook .box{border-radius:0}
+.theme-scorebook .bcards li{border-style:solid}
+
+</style>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="lu-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .9 .9 .9 0 -.55"/></filter></defs></svg>
+<article class="card sheet-formation theme-scorebook" style="--w:210mm;--h:297mm;--k:1.0000">
+<header class="card-head"><div class="hd-main"><p class="hd-kicker" dir="auto">2026–27 · Football</p><h1 class="card-title" dir="auto">Harbour Rovers</h1></div><div class="hd-side"><p class="hd-tag">Formation sheet</p><p class="hd-formation">4-3-3</p></div></header><p class="match"><span dir="auto">v Millbrook Athletic</span><span dir="auto">County League, round 9</span><span dir="auto">Sat 17 Oct 2026</span><span dir="auto">15:00</span><span dir="auto">Quayside Park</span></p>
+<div class="card-body f-grid"><div class="f-pitch"><svg class="pitch" viewBox="0 0 68 105" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Football 4-3-3 formation"><rect class="fld-bg" width="68" height="105"/><rect class="fld-grain" width="68" height="105" filter="url(#lu-grain)"/><rect class="fld-mow" x="0" y="0.00" width="68" height="7.50"/><rect class="fld-mow" x="0" y="15.00" width="68" height="7.50"/><rect class="fld-mow" x="0" y="30.00" width="68" height="7.50"/><rect class="fld-mow" x="0" y="45.00" width="68" height="7.50"/><rect class="fld-mow" x="0" y="60.00" width="68" height="7.50"/><rect class="fld-mow" x="0" y="75.00" width="68" height="7.50"/><rect class="fld-mow" x="0" y="90.00" width="68" height="7.50"/><rect class="fld-line " x="2" y="2" width="64" height="101"/><path class="fld-line " d="M2 52.5H66"/><circle class="fld-line " cx="34" cy="52.5" r="9"/><rect class="fld-line " x="15.5" y="2" width="37" height="16"/><rect class="fld-line " x="15.5" y="87" width="37" height="16"/><rect class="fld-line " x="25" y="2" width="18" height="5.6"/><rect class="fld-line " x="25" y="97.4" width="18" height="5.6"/><path class="fld-line " d="M26.4 18A9 9 0 0 0 41.6 18"/><path class="fld-line " d="M26.4 87A9 9 0 0 1 41.6 87"/><rect class="fld-line fld-solid" x="29.5" y="0.2" width="9" height="1.8"/><rect class="fld-line fld-solid" x="29.5" y="103" width="9" height="1.8"/><path class="fld-line " d="M2 4.5A2.5 2.5 0 0 0 4.5 2"/><path class="fld-line " d="M63.5 2A2.5 2.5 0 0 0 66 4.5"/><path class="fld-line " d="M2 100.5A2.5 2.5 0 0 1 4.5 103"/><path class="fld-line " d="M63.5 103A2.5 2.5 0 0 1 66 100.5"/><g class="mk"><circle class="mk-disc" cx="34.00" cy="95.55" r="4.4"/><text class="mk-n" x="34.00" y="97.31" font-size="4.93" text-anchor="middle">1</text><text class="mk-name" x="34.00" y="102.68" font-size="2.29" text-anchor="middle" dir="auto">Carver</text></g><g class="mk"><circle class="mk-disc" cx="13.60" cy="78.75" r="4.4"/><text class="mk-n" x="13.60" y="80.51" font-size="4.93" text-anchor="middle">3</text><text class="mk-name" x="13.60" y="85.88" font-size="2.29" text-anchor="middle" dir="auto">Holm</text></g><g class="mk"><circle class="mk-disc" cx="27.20" cy="78.75" r="4.4"/><text class="mk-n" x="27.20" y="80.51" font-size="4.93" text-anchor="middle">4</text><text class="mk-name" x="27.20" y="85.88" font-size="2.29" text-anchor="middle" dir="auto">Strand</text><circle class="mk-cap" cx="30.81" cy="75.14" r="1.58"/><text class="mk-cap-t" x="30.81" y="75.71" font-size="1.76" text-anchor="middle">C</text></g><g class="mk"><circle class="mk-disc" cx="40.80" cy="78.75" r="4.4"/><text class="mk-n" x="40.80" y="80.51" font-size="4.93" text-anchor="middle">5</text><text class="mk-name" x="40.80" y="85.88" font-size="2.29" text-anchor="middle" dir="auto">Moran</text></g><g class="mk"><circle class="mk-disc" cx="54.40" cy="78.75" r="4.4"/><text class="mk-n" x="54.40" y="80.51" font-size="4.93" text-anchor="middle">2</text><text class="mk-name" x="54.40" y="85.88" font-size="2.29" text-anchor="middle" dir="auto">Pell</text></g><g class="mk"><circle class="mk-disc" cx="15.87" cy="54.60" r="4.4"/><text class="mk-n" x="15.87" y="56.36" font-size="4.93" text-anchor="middle">8</text><text class="mk-name" x="15.87" y="61.73" font-size="2.29" text-anchor="middle" dir="auto">Vane</text></g><g class="mk"><circle class="mk-disc" cx="34.00" cy="54.60" r="4.4"/><text class="mk-n" x="34.00" y="56.36" font-size="4.93" text-anchor="middle">6</text><text class="mk-name" x="34.00" y="61.73" font-size="2.29" text-anchor="middle" dir="auto">Kemp</text></g><g class="mk"><circle class="mk-disc" cx="52.13" cy="54.60" r="4.4"/><text class="mk-n" x="52.13" y="56.36" font-size="4.93" text-anchor="middle">10</text><text class="mk-name" x="52.13" y="61.73" font-size="2.29" text-anchor="middle" dir="auto">Reyes</text></g><g class="mk"><circle class="mk-disc" cx="15.87" cy="25.20" r="4.4"/><text class="mk-n" x="15.87" y="26.96" font-size="4.93" text-anchor="middle">11</text><text class="mk-name" x="15.87" y="32.33" font-size="2.29" text-anchor="middle" dir="auto">Ashby</text></g><g class="mk"><circle class="mk-disc" cx="34.00" cy="25.20" r="4.4"/><text class="mk-n" x="34.00" y="26.96" font-size="4.93" text-anchor="middle">9</text><text class="mk-name" x="34.00" y="32.33" font-size="2.29" text-anchor="middle" dir="auto">Blake</text></g><g class="mk"><circle class="mk-disc" cx="52.13" cy="25.20" r="4.4"/><text class="mk-n" x="52.13" y="26.96" font-size="4.93" text-anchor="middle">7</text><text class="mk-name" x="52.13" y="32.33" font-size="2.29" text-anchor="middle" dir="auto">Marsden</text></g></svg></div><aside class="f-side"><section class="sec"><h2>Starting lineup</h2><ol class="lu"><li><b class="n">1</b><span class="nm" dir="auto">Milo Carver</span><i class="ps">GK</i></li><li><b class="n">3</b><span class="nm" dir="auto">Tariq Holm</span><i class="ps">LB</i></li><li><b class="n">4</b><span class="nm" dir="auto">Ewan Strand <em class="cap">C</em></span><i class="ps">LCB</i></li><li><b class="n">5</b><span class="nm" dir="auto">Rafe Moran</span><i class="ps">RCB</i></li><li><b class="n">2</b><span class="nm" dir="auto">Jonas Pell</span><i class="ps">RB</i></li><li><b class="n">8</b><span class="nm" dir="auto">Oskar Vane</span><i class="ps">LCM</i></li><li><b class="n">6</b><span class="nm" dir="auto">Idris Kemp</span><i class="ps">CM</i></li><li><b class="n">10</b><span class="nm" dir="auto">Callum Reyes</span><i class="ps">RCM</i></li><li><b class="n">11</b><span class="nm" dir="auto">Nico Ashby</span><i class="ps">LW</i></li><li><b class="n">9</b><span class="nm" dir="auto">Teodor Blake</span><i class="ps">ST</i></li><li><b class="n">7</b><span class="nm" dir="auto">Leo Marsden</span><i class="ps">RW</i></li></ol></section><section class="sec"><h2>Bench</h2><ul class="lu bn"><li><b class="n">12</b><span class="nm" dir="auto">Sam Pryor</span><i class="ps">GK</i></li><li><b class="n">14</b><span class="nm" dir="auto">Hugo Fenn</span><i class="ps">CB</i></li><li><b class="n">15</b><span class="nm" dir="auto">Arlo Dunne</span><i class="ps">CM</i></li><li><b class="n">17</b><span class="nm" dir="auto">Femi Okoro</span><i class="ps">RW</i></li><li><b class="n">19</b><span class="nm" dir="auto">Bas Linden</span><i class="ps">ST</i></li></ul></section><section class="sec tactics"><h2>Tactics</h2><ul class="tx"><li><span class="box"></span><span dir="auto">High press after a lost ball</span></li><li><span class="box"></span><span dir="auto">Quick transitions down the wings</span></li><li><span class="box"></span><span dir="auto">Full backs overlap on the left</span></li><li><span class="box"></span><span dir="auto">Set pieces: near post flick</span></li></ul></section></aside></div>
+</article>
+<article class="card sheet-bench theme-scorebook" style="--w:210mm;--h:297mm;--k:1.0000">
+<header class="card-head"><div class="hd-main"><p class="hd-kicker" dir="auto">2026–27 · Football</p><h1 class="card-title" dir="auto">Harbour Rovers</h1></div><div class="hd-side"><p class="hd-tag">Bench card</p><p class="hd-formation">4-3-3</p></div></header><p class="match"><span dir="auto">v Millbrook Athletic</span><span dir="auto">County League, round 9</span><span dir="auto">Sat 17 Oct 2026</span><span dir="auto">15:00</span><span dir="auto">Quayside Park</span></p>
+<div class="card-body b-body"><section class="sec"><h2>On the bench</h2><ul class="bcards"><li><b class="n">12</b><span class="nm" dir="auto">Sam Pryor</span><i class="ps" dir="auto">GK</i></li><li><b class="n">14</b><span class="nm" dir="auto">Hugo Fenn</span><i class="ps" dir="auto">CB · RB</i></li><li><b class="n">15</b><span class="nm" dir="auto">Arlo Dunne</span><i class="ps" dir="auto">CM</i></li><li><b class="n">17</b><span class="nm" dir="auto">Femi Okoro</span><i class="ps" dir="auto">RW · LW</i></li><li><b class="n">19</b><span class="nm" dir="auto">Bas Linden</span><i class="ps" dir="auto">ST</i></li></ul></section><section class="sec grow"><h2>Substitution log</h2><table class="log"><thead><tr><th>#</th><th>Min</th><th>Off</th><th>On</th><th>Score</th><th>Notes</th></tr></thead><tbody><tr><td class="o">1</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">2</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">3</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">4</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">5</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr></tbody></table></section></div>
+</article>
+<article class="card sheet-roster theme-scorebook" style="--w:210mm;--h:297mm;--k:1.0000">
+<header class="card-head"><div class="hd-main"><p class="hd-kicker" dir="auto">2026–27 · Football</p><h1 class="card-title" dir="auto">Harbour Rovers</h1></div><div class="hd-side"><p class="hd-tag">Season roster</p><p class="hd-formation">4-3-3</p></div></header>
+<div class="card-body s-body"><div class="s-cols"><table class="rst"><thead><tr><th>No.</th><th>Player</th><th>Pos</th><th>XI</th><th>Kit</th><th>Paid</th><th>Notes</th></tr></thead><tbody><tr><td class="n">1</td><td class="nm" dir="auto">Milo Carver</td><td class="ps" dir="auto">GK</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">2</td><td class="nm" dir="auto">Jonas Pell</td><td class="ps" dir="auto">RB</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">3</td><td class="nm" dir="auto">Tariq Holm</td><td class="ps" dir="auto">LB</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">4</td><td class="nm" dir="auto">Ewan Strand <em class="cap">C</em></td><td class="ps" dir="auto">CB</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">5</td><td class="nm" dir="auto">Rafe Moran</td><td class="ps" dir="auto">CB</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">6</td><td class="nm" dir="auto">Idris Kemp</td><td class="ps" dir="auto">DM · CM</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">7</td><td class="nm" dir="auto">Leo Marsden</td><td class="ps" dir="auto">RW</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">8</td><td class="nm" dir="auto">Oskar Vane</td><td class="ps" dir="auto">CM</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">9</td><td class="nm" dir="auto">Teodor Blake</td><td class="ps" dir="auto">ST</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">10</td><td class="nm" dir="auto">Callum Reyes</td><td class="ps" dir="auto">CM · AM</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">11</td><td class="nm" dir="auto">Nico Ashby</td><td class="ps" dir="auto">LW</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">12</td><td class="nm" dir="auto">Sam Pryor</td><td class="ps" dir="auto">GK</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">14</td><td class="nm" dir="auto">Hugo Fenn</td><td class="ps" dir="auto">CB · RB</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">15</td><td class="nm" dir="auto">Arlo Dunne</td><td class="ps" dir="auto">CM</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">17</td><td class="nm" dir="auto">Femi Okoro</td><td class="ps" dir="auto">RW · LW</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">19</td><td class="nm" dir="auto">Bas Linden</td><td class="ps" dir="auto">ST</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr></tbody></table></div><p class="r-note">16 players · Coach Dana Whitlock · the dot marks the starting lineup.</p></div>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.card').forEach(function(c){var b=c.querySelector('.card-body');var s=1;c.style.setProperty('--scale','1');while(b&&b.scrollHeight>b.clientHeight+1&&s>0.56){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(b&&b.scrollHeight>b.clientHeight+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

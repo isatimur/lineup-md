@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockside Hoops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#dfe1dc;min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start;padding:40px 16px}
+.defs{position:absolute;width:0;height:0}
+.card{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * var(--scale, 1) * 10pt);line-height:1.35;overflow-wrap:anywhere;
+  padding:3.4em 3.4em 3em;background:var(--bg,#fff);color:var(--ink,#111);font-family:var(--f-body,system-ui,sans-serif);
+  box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 36px rgba(0,0,0,.16)}
+.card ul,.card ol{list-style:none}
+.card-head{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:1.5em;padding-bottom:.8em;border-bottom:var(--head-rule,.28em solid var(--accent))}
+.hd-kicker{font-family:var(--f-head);font-size:.95em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.35em}
+.card-title{font-family:var(--f-head);font-weight:var(--h-weight,800);font-style:var(--h-style,normal);text-transform:var(--h-case,none);letter-spacing:var(--h-track,0);font-size:var(--h-size,3.4em);line-height:.95}
+.hd-side{text-align:end;flex:none}
+.hd-tag{font-family:var(--f-head);font-weight:700;font-size:1.05em;letter-spacing:.12em;text-transform:uppercase}
+.hd-formation{font-family:var(--f-num,var(--f-head));font-weight:800;font-size:2.3em;line-height:1;color:var(--accent)}
+.match{flex:none;display:flex;flex-wrap:wrap;gap:.2em 1.3em;margin-top:.7em;font-size:.95em;color:var(--muted)}
+.match span:first-child{color:var(--ink);font-weight:700}
+.card-body{flex:1 1 auto;min-height:0;margin-top:1em;display:flex;flex-direction:column;gap:1em;overflow:hidden}
+.f-grid{flex-direction:row;gap:1.6em}
+.f-pitch{position:relative;flex:1 1 0;min-width:0}
+.pitch{position:absolute;inset:0;width:100%;height:100%}
+.f-side{flex:0 0 17.5em;display:flex;flex-direction:column;gap:1em;min-height:0}
+.f-grid.wide{flex-direction:column}
+.wide .f-pitch{flex:1 1 0;min-height:0}
+.wide .f-side{flex:none;flex-direction:row;gap:1.6em}
+.wide .f-side .sec{flex:1 1 0;min-width:0}
+.wide .lu li{padding:.18em 0}
+.sec h2{font-family:var(--f-head);font-size:1.05em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border-bottom:.1em solid var(--rule);padding-bottom:.25em;margin-bottom:.35em}
+.sec.grow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.lu li{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;align-items:baseline;gap:.55em;padding:.36em 0;border-bottom:.06em solid var(--rule)}
+.lu .n,.bcards .n{font-family:var(--f-num,var(--f-head));font-weight:800;font-size:1.2em;text-align:end;line-height:1.1}
+.lu.bn li{padding:.22em 0;font-size:.92em}
+.ps{font-style:normal;color:var(--muted);font-size:.85em;letter-spacing:.06em}
+.cap{font-style:normal;display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:.68em;font-weight:800;padding:0 .4em;border-radius:1em;vertical-align:.12em;letter-spacing:0}
+.tx li{display:flex;align-items:center;gap:.6em;padding:.22em 0;font-family:var(--f-hand,var(--f-body));font-size:1.05em}
+.box{flex:none;width:.95em;height:.95em;border:.12em solid var(--ink);border-radius:.12em}
+
+.fld-bg{fill:var(--grass)}
+.fld-mow{fill:var(--grass2)}
+.fld-line{fill:none;stroke:var(--line);stroke-width:.5;stroke-linecap:round;stroke-linejoin:round}
+.fld-solid{fill:var(--line)}
+.fld-dirt{fill:var(--dirt,var(--grass2));stroke:none}
+.fld-grass-in{fill:var(--grass);stroke:none}
+.fld-net{stroke-width:1.1}
+.fld-dash{stroke-dasharray:2 2}
+.fld-red{stroke:var(--red,var(--line))}
+.fld-blue{stroke:var(--blue,var(--line))}
+.fld-crease{fill:var(--blue,var(--line));fill-opacity:.35}
+.fld-grain{display:none;fill:#000;mix-blend-mode:multiply;opacity:.4;pointer-events:none}
+.mk-disc{fill:var(--disc);stroke:var(--disc-ring);stroke-width:.55}
+.mk-n{fill:var(--disc-ink);font-family:var(--f-num,var(--f-head));font-weight:800}
+.mk-name{fill:var(--name-ink,#fff);font-family:var(--f-body);font-weight:700;paint-order:stroke;stroke:var(--grass);stroke-width:.9;stroke-linejoin:round}
+.mk-cap{fill:var(--accent);stroke:var(--disc-ring);stroke-width:.3}
+.mk-cap-t{fill:var(--accent-ink);font-family:var(--f-head);font-weight:800}
+.mk-serve{fill:none;stroke:var(--name-ink,#fff);stroke-width:.9;stroke-dasharray:2 1.4}
+
+table{width:100%;border-collapse:collapse}
+th{font-family:var(--f-head);font-size:.82em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:start;color:var(--muted);padding:.3em .4em;border-bottom:.18em solid var(--ink)}
+td{padding:.3em .4em;border-bottom:.06em solid var(--rule);vertical-align:middle}
+td.n,td.o{font-family:var(--f-num,var(--f-head));font-weight:800;font-size:1.15em;text-align:end;width:2.6em}
+td.nm{font-weight:600}
+.cell{border-inline-start:.06em solid var(--rule)}
+.ord td{height:3.3em}
+.ord td.cell{width:2.6em}
+.ord th:not(:nth-child(-n+4)){text-align:center}
+.lines{flex:1;min-height:6em;margin-top:.2em;background:repeating-linear-gradient(to bottom,transparent 0,transparent 2.35em,var(--rule) 2.35em,var(--rule) 2.45em)}
+.bcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
+.bcards li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:.7em;align-items:center;padding:.55em .7em;border:.1em solid var(--rule);background:var(--panel,transparent);border-radius:var(--r,.3em)}
+.bcards .n{grid-row:1/3;font-size:2em;color:var(--accent)}
+.bcards .nm{font-weight:700;line-height:1.15}
+.bcards .ps{grid-column:2}
+.bcards li.none{display:block;grid-column:1/-1;color:var(--muted)}
+.log{flex:1;height:100%}
+.log td{height:2.9em}
+.log th:first-child,.log td:first-child{width:2.4em}
+.s-cols{display:grid;gap:2em;align-items:start}
+.s-cols.two{grid-template-columns:1fr 1fr;gap:1.6em}
+.rst td{height:2.35em}
+.rst td.cell{width:3.6em}
+.rst td.cell.wide{width:9em}
+.rst th:nth-child(4),.rst td.st{text-align:center;width:2.6em}
+.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--accent)}
+.r-note{flex:none;font-size:.88em;color:var(--muted)}
+.r-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:1em 1.4em}
+.rot{display:flex;flex-direction:column;min-height:0;min-width:0}
+.rot figcaption{font-family:var(--f-head);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95em;color:var(--accent);margin-bottom:.3em}
+.rot .pitch{position:static;flex:1;min-height:0}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  html,body{width:var(--page-w)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .card{box-shadow:none;break-after:page;page-break-after:always}
+  .card:last-of-type{break-after:auto;page-break-after:auto}
+}
+
+.theme-blueprint{--bg:#123a7a;--ink:#eaf3ff;--muted:#9fc0ec;--rule:rgba(234,243,255,.3);--accent:#7fd8ff;--accent-ink:#0c2b5c;--panel:rgba(255,255,255,.06);
+  --grass:#0e2f66;--grass2:#103470;--line:#eaf3ff;--disc:#123a7a;--disc-ink:#eaf3ff;--disc-ring:#7fd8ff;--name-ink:#eaf3ff;
+  --f-head:"Space Grotesk","Arial Narrow",sans-serif;--f-body:"IBM Plex Mono","SF Mono",Menlo,monospace;--f-num:"IBM Plex Mono",monospace;
+  --h-weight:700;--h-size:3em;--h-track:-.03em;--head-rule:.1em solid #eaf3ff;--r:0}
+.theme-blueprint{background-image:linear-gradient(rgba(234,243,255,.07) .06em,transparent .06em),linear-gradient(90deg,rgba(234,243,255,.07) .06em,transparent .06em);background-size:2em 2em}
+.theme-blueprint .card-title{text-transform:uppercase}
+.theme-blueprint .hd-kicker{font-family:"IBM Plex Mono",monospace;font-weight:500;letter-spacing:.2em;font-size:.8em}
+.theme-blueprint .hd-tag{font-family:"IBM Plex Mono",monospace;font-size:.85em;color:#7fd8ff;border:.1em solid #7fd8ff;padding:.2em .6em}
+.theme-blueprint .hd-formation{font-weight:600;font-family:"IBM Plex Mono",monospace;font-size:1.9em}
+.theme-blueprint .sec h2{font-family:"IBM Plex Mono",monospace;font-size:.82em;letter-spacing:.2em;font-weight:600}
+.theme-blueprint .lu .n,.theme-blueprint td.n,.theme-blueprint td.o{font-weight:600;font-size:1.05em}
+.theme-blueprint th{font-family:"IBM Plex Mono",monospace;letter-spacing:.12em;border-bottom-color:#eaf3ff}
+.theme-blueprint .fld-bg{stroke:#eaf3ff;stroke-width:.4}
+.theme-blueprint .fld-line{stroke-width:.4}
+.theme-blueprint .fld-mow{fill:transparent}
+.theme-blueprint .mk-n{font-weight:600}
+.theme-blueprint .mk-name{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.theme-blueprint .mk-disc{stroke-width:.7}
+.theme-blueprint .box{border-radius:0}
+
+</style>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="lu-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .9 .9 .9 0 -.55"/></filter></defs></svg>
+<article class="card sheet-formation theme-blueprint" style="--w:210mm;--h:297mm;--k:1.0000">
+<header class="card-head"><div class="hd-main"><p class="hd-kicker" dir="auto">Winter 2026 · Basketball</p><h1 class="card-title" dir="auto">Dockside Hoops</h1></div><div class="hd-side"><p class="hd-tag">Formation sheet</p><p class="hd-formation">1-2-2</p></div></header><p class="match"><span dir="auto">at Eastgate Rims</span><span dir="auto">City Winter Cup</span><span dir="auto">Fri 20 Nov 2026</span><span dir="auto">19:30</span><span dir="auto">Northfield Sports Hall</span></p>
+<div class="card-body f-grid wide"><div class="f-pitch"><svg class="pitch" viewBox="0 0 50 47" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Basketball 1-2-2 formation"><rect class="fld-bg" width="50" height="47"/><rect class="fld-grain" width="50" height="47" filter="url(#lu-grain)"/><rect class="fld-line " x="2" y="2" width="46" height="43"/><rect class="fld-line " x="17" y="2" width="16" height="19"/><path class="fld-line " d="M17 21H33"/><circle class="fld-line " cx="25" cy="21" r="6"/><path class="fld-line " d="M5 2V14A20 20 0 0 0 45 14V2"/><path class="fld-line " d="M21 4.5H29"/><circle class="fld-line fld-solid" cx="25" cy="6.4" r="1.1"/><path class="fld-line " d="M19 45A6 6 0 0 1 31 45"/><path class="fld-line " d="M17 8h-2M17 12h-2M33 8h2M33 12h2"/><g class="mk"><circle class="mk-disc" cx="25.00" cy="35.72" r="3.6"/><text class="mk-n" x="25.00" y="37.16" font-size="4.03" text-anchor="middle">0</text><text class="mk-name" x="25.00" y="41.55" font-size="1.87" text-anchor="middle" dir="auto">Mensah</text><circle class="mk-cap" cx="27.95" cy="32.77" r="1.30"/><text class="mk-cap-t" x="27.95" y="33.24" font-size="1.44" text-anchor="middle">C</text></g><g class="mk"><circle class="mk-disc" cx="41.00" cy="24.44" r="3.6"/><text class="mk-n" x="41.00" y="25.88" font-size="4.03" text-anchor="middle">3</text><text class="mk-name" x="41.00" y="30.27" font-size="1.87" text-anchor="middle" dir="auto">Desai</text></g><g class="mk"><circle class="mk-disc" cx="9.00" cy="24.44" r="3.6"/><text class="mk-n" x="9.00" y="25.88" font-size="4.03" text-anchor="middle">5</text><text class="mk-name" x="9.00" y="30.27" font-size="1.87" text-anchor="middle" dir="auto">Reuter</text></g><g class="mk"><circle class="mk-disc" cx="36.00" cy="11.28" r="3.6"/><text class="mk-n" x="36.00" y="12.72" font-size="4.03" text-anchor="middle">8</text><text class="mk-name" x="36.00" y="17.11" font-size="1.87" text-anchor="middle" dir="auto">Ortiz</text></g><g class="mk"><circle class="mk-disc" cx="14.00" cy="11.28" r="3.6"/><text class="mk-n" x="14.00" y="12.72" font-size="4.03" text-anchor="middle">11</text><text class="mk-name" x="14.00" y="17.11" font-size="1.87" text-anchor="middle" dir="auto">Boyd</text></g></svg></div><aside class="f-side"><section class="sec"><h2>Starting lineup</h2><ol class="lu"><li><b class="n">0</b><span class="nm" dir="auto">Kofi Mensah <em class="cap">C</em></span><i class="ps">PG</i></li><li><b class="n">3</b><span class="nm" dir="auto">Ravi Desai</span><i class="ps">SG</i></li><li><b class="n">5</b><span class="nm" dir="auto">Tomas Reuter</span><i class="ps">SF</i></li><li><b class="n">8</b><span class="nm" dir="auto">Jalen Ortiz</span><i class="ps">PF</i></li><li><b class="n">11</b><span class="nm" dir="auto">Ansel Boyd</span><i class="ps">C</i></li></ol></section><section class="sec"><h2>Bench</h2><ul class="lu bn"><li><b class="n">12</b><span class="nm" dir="auto">Mateo Silva</span><i class="ps">PG</i></li><li><b class="n">14</b><span class="nm" dir="auto">Eli Brandt</span><i class="ps">SF</i></li><li><b class="n">21</b><span class="nm" dir="auto">Noor Haddad</span><i class="ps">PF</i></li><li><b class="n">23</b><span class="nm" dir="auto">Wes Tolliver</span><i class="ps">SG</i></li><li><b class="n">32</b><span class="nm" dir="auto">Dmitri Volk</span><i class="ps">C</i></li><li><b class="n">44</b><span class="nm" dir="auto">Zane Whitaker</span><i class="ps">PF</i></li><li><b class="n">55</b><span class="nm" dir="auto">Otis Quill</span><i class="ps">SF</i></li></ul></section><section class="sec tactics"><h2>Tactics</h2><ul class="tx"><li><span class="box"></span><span dir="auto">Switch every screen</span></li><li><span class="box"></span><span dir="auto">Push the pace after misses</span></li><li><span class="box"></span><span dir="auto">Zone press in the last two minutes</span></li></ul></section></aside></div>
+</article>
+<article class="card sheet-bench theme-blueprint" style="--w:210mm;--h:297mm;--k:1.0000">
+<header class="card-head"><div class="hd-main"><p class="hd-kicker" dir="auto">Winter 2026 · Basketball</p><h1 class="card-title" dir="auto">Dockside Hoops</h1></div><div class="hd-side"><p class="hd-tag">Bench card</p><p class="hd-formation">1-2-2</p></div></header><p class="match"><span dir="auto">at Eastgate Rims</span><span dir="auto">City Winter Cup</span><span dir="auto">Fri 20 Nov 2026</span><span dir="auto">19:30</span><span dir="auto">Northfield Sports Hall</span></p>
+<div class="card-body b-body"><section class="sec"><h2>On the bench</h2><ul class="bcards"><li><b class="n">12</b><span class="nm" dir="auto">Mateo Silva</span><i class="ps" dir="auto">PG · SG</i></li><li><b class="n">14</b><span class="nm" dir="auto">Eli Brandt</span><i class="ps" dir="auto">SF</i></li><li><b class="n">21</b><span class="nm" dir="auto">Noor Haddad</span><i class="ps" dir="auto">PF · C</i></li><li><b class="n">23</b><span class="nm" dir="auto">Wes Tolliver</span><i class="ps" dir="auto">SG</i></li><li><b class="n">32</b><span class="nm" dir="auto">Dmitri Volk</span><i class="ps" dir="auto">C</i></li><li><b class="n">44</b><span class="nm" dir="auto">Zane Whitaker</span><i class="ps" dir="auto">PF</i></li><li><b class="n">55</b><span class="nm" dir="auto">Otis Quill</span><i class="ps" dir="auto">SF</i></li></ul></section><section class="sec grow"><h2>Substitution log</h2><table class="log"><thead><tr><th>#</th><th>Min</th><th>Off</th><th>On</th><th>Score</th><th>Notes</th></tr></thead><tbody><tr><td class="o">1</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">2</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">3</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">4</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">5</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">6</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">7</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">8</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">9</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="o">10</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr></tbody></table></section></div>
+</article>
+<article class="card sheet-roster theme-blueprint" style="--w:210mm;--h:297mm;--k:1.0000">
+<header class="card-head"><div class="hd-main"><p class="hd-kicker" dir="auto">Winter 2026 · Basketball</p><h1 class="card-title" dir="auto">Dockside Hoops</h1></div><div class="hd-side"><p class="hd-tag">Season roster</p><p class="hd-formation">1-2-2</p></div></header>
+<div class="card-body s-body"><div class="s-cols"><table class="rst"><thead><tr><th>No.</th><th>Player</th><th>Pos</th><th>XI</th><th>Kit</th><th>Paid</th><th>Notes</th></tr></thead><tbody><tr><td class="n">0</td><td class="nm" dir="auto">Kofi Mensah <em class="cap">C</em></td><td class="ps" dir="auto">PG</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">3</td><td class="nm" dir="auto">Ravi Desai</td><td class="ps" dir="auto">SG</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">5</td><td class="nm" dir="auto">Tomas Reuter</td><td class="ps" dir="auto">SF</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">8</td><td class="nm" dir="auto">Jalen Ortiz</td><td class="ps" dir="auto">PF</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">11</td><td class="nm" dir="auto">Ansel Boyd</td><td class="ps" dir="auto">C</td><td class="st"><span class="dot"></span></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">12</td><td class="nm" dir="auto">Mateo Silva</td><td class="ps" dir="auto">PG · SG</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">14</td><td class="nm" dir="auto">Eli Brandt</td><td class="ps" dir="auto">SF</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">21</td><td class="nm" dir="auto">Noor Haddad</td><td class="ps" dir="auto">PF · C</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">23</td><td class="nm" dir="auto">Wes Tolliver</td><td class="ps" dir="auto">SG</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">32</td><td class="nm" dir="auto">Dmitri Volk</td><td class="ps" dir="auto">C</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">44</td><td class="nm" dir="auto">Zane Whitaker</td><td class="ps" dir="auto">PF</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr><tr><td class="n">55</td><td class="nm" dir="auto">Otis Quill</td><td class="ps" dir="auto">SF</td><td class="st"></td><td class="cell"></td><td class="cell"></td><td class="cell wide"></td></tr></tbody></table></div><p class="r-note">12 players · Coach Priya Anand · the dot marks the starting lineup.</p></div>
+</article>
+<script>(function(){function fit(){var bad=0;document.querySelectorAll('.card').forEach(function(c){var b=c.querySelector('.card-body');var s=1;c.style.setProperty('--scale','1');while(b&&b.scrollHeight>b.clientHeight+1&&s>0.56){s=Math.round((s-0.03)*100)/100;c.style.setProperty('--scale',String(s));}c.setAttribute('data-scale',String(s));if(b&&b.scrollHeight>b.clientHeight+1)bad++;});document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit);})();</script>
+</body>
+</html>

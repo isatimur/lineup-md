@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/lineup-md/main/schema/lineup-md.schema.json",
+  "title": "Lineup squad",
+  "description": "A team, its players, the starting lineup and the match, rendered to print-ready lineup cards.",
+  "type": "object",
+  "required": ["team", "sport", "players", "starters"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "team": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The team name." },
+    "season": { "type": "string", "maxLength": 40, "description": "The season, such as 2026-27." },
+    "coach": { "type": "string", "maxLength": 80 },
+    "sport": {
+      "enum": ["football", "soccer", "basketball", "baseball", "softball", "volleyball", "hockey", "rugby", "generic"],
+      "description": "Soccer is football. Generic is a five-a-side field."
+    },
+    "formation": { "type": "string", "description": "A formation of the sport. Run `formations <sport>` to list them. Default: the sport's default." },
+    "players": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": ["number", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "number": { "type": "integer", "minimum": 0, "maximum": 99, "description": "Shirt number. Unique in the team." },
+          "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "positions": { "type": "array", "maxItems": 3, "items": { "type": "string", "minLength": 1, "maxLength": 12 } }
+        }
+      }
+    },
+    "starters": {
+      "type": "object",
+      "description": "Maps each position of the formation to a shirt number, such as {\"GK\": 1}. Every position needs one player.",
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 99 }
+    },
+    "subs": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 99 }, "description": "Shirt numbers on the bench, in order. Default: every player who does not start." },
+    "order": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 99 }, "description": "Batting order (baseball and softball): each starter once." },
+    "captain": { "type": "integer", "minimum": 0, "maximum": 99 },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "opponent": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 40 },
+        "kickoff": { "type": "string", "maxLength": 20 },
+        "venue": { "type": "string", "maxLength": 80 },
+        "competition": { "type": "string", "maxLength": 80 },
+        "home": { "type": "boolean" }
+      }
+    },
+    "tactics": { "type": "array", "maxItems": 6, "items": { "type": "string", "minLength": 1, "maxLength": 60 } },
+    "theme": { "enum": ["touchline", "programme", "chalkboard", "blueprint", "scorebook"], "default": "touchline" },
+    "paper": { "enum": ["a5", "a4", "letter"], "default": "a4" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    }
+  }
+}

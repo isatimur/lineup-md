@@ -1,0 +1,120 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/lineup-md/main/schema/lineup-md.schema.json",
+  "team": "Dockside Hoops",
+  "season": "Winter 2026",
+  "coach": "Priya Anand",
+  "sport": "basketball",
+  "formation": "1-2-2",
+  "players": [
+    {
+      "number": 0,
+      "name": "Kofi Mensah",
+      "positions": [
+        "PG"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Ravi Desai",
+      "positions": [
+        "SG"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Tomas Reuter",
+      "positions": [
+        "SF"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Jalen Ortiz",
+      "positions": [
+        "PF"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Ansel Boyd",
+      "positions": [
+        "C"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Mateo Silva",
+      "positions": [
+        "PG",
+        "SG"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Eli Brandt",
+      "positions": [
+        "SF"
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Noor Haddad",
+      "positions": [
+        "PF",
+        "C"
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Wes Tolliver",
+      "positions": [
+        "SG"
+      ]
+    },
+    {
+      "number": 32,
+      "name": "Dmitri Volk",
+      "positions": [
+        "C"
+      ]
+    },
+    {
+      "number": 44,
+      "name": "Zane Whitaker",
+      "positions": [
+        "PF"
+      ]
+    },
+    {
+      "number": 55,
+      "name": "Otis Quill",
+      "positions": [
+        "SF"
+      ]
+    }
+  ],
+  "starters": {
+    "PG": 0,
+    "SG": 3,
+    "SF": 5,
+    "PF": 8,
+    "C": 11
+  },
+  "captain": 0,
+  "match": {
+    "opponent": "Eastgate Rims",
+    "competition": "City Winter Cup",
+    "date": "Fri 20 Nov 2026",
+    "kickoff": "19:30",
+    "venue": "Northfield Sports Hall",
+    "home": false
+  },
+  "tactics": [
+    "Switch every screen",
+    "Push the pace after misses",
+    "Zone press in the last two minutes"
+  ],
+  "theme": "touchline",
+  "paper": "a4",
+  "lang": "en"
+}

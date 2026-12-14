@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "lineup-md",
+  "displayName": "Lineup",
+  "version": "0.1.0",
+  "description": "Give your agent the squad, get lineup cards and a formation sheet to print. Formation sheet, order card, bench card and roster as one print-ready HTML file, in five themes. Install: /plugin marketplace add isatimur/lineup-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/lineup-md/",
+  "repository": "https://github.com/isatimur/lineup-md",
+  "license": "MIT",
+  "keywords": ["lineup", "team-sheet", "formation", "sports", "print", "agent-skill", "claude-code", "claude-skill"]
+}

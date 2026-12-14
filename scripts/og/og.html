@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lineup social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&amp;family=Barlow:wght@500;600;700&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { background-color: #2f6f24; color: #fff; font-family: "Barlow", "Helvetica Neue", Arial, sans-serif; position: relative;
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 100px, rgba(0,0,0,.05) 100px 200px), radial-gradient(ellipse at 30% 40%, rgba(255,255,255,.12), transparent 62%); }
+  body::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,40,6,.55), transparent 60%); }
+  .copy { position: absolute; z-index: 2; left: 70px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+  .name { font: 700 italic 30px/1 "Barlow Condensed", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #ffb27a; }
+  h1 { font: 800 italic 190px/.84 "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: -.02em; text-shadow: 0 5px 0 rgba(0,0,0,.3); margin-left: -6px; }
+  p { font-size: 33px; font-weight: 600; line-height: 1.2; max-width: 560px; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  .tags { font: 700 22px/1 "Barlow", sans-serif; display: flex; gap: 14px; margin-top: 6px; }
+  .tags span { background: #ef5a06; padding: 10px 16px; border-radius: 6px; }
+  .sheet { position: absolute; z-index: 1; width: 330px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 26px 50px rgba(0,0,0,.45); }
+  .sheet img { display: block; width: 100%; }
+  .a { right: 280px; top: 44px; transform: rotate(-4deg); }
+  .b { right: 40px; top: 120px; transform: rotate(5deg); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name">// lineup-md</div>
+    <h1>Lineup</h1>
+    <p>Give your agent the squad, get lineup cards and a formation sheet to print.</p>
+    <div class="tags"><span>agent skill</span><span>zero-dep CLI</span><span>MIT</span></div>
+  </div>
+  <div class="sheet a"><img src="../../site/shots/touchline.jpg" alt=""></div>
+  <div class="sheet b"><img src="../../site/shots/touchline-roster.jpg" alt=""></div>
+</body>
+</html>

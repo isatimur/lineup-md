@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Lineup",
+      "description": "Give your agent the squad, get lineup cards and a formation sheet to print.",
+      "skills": ["lineup-md"]
+    }
+  ]
+}

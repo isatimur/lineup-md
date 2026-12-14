@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/lineup-md/main/schema/lineup-md.schema.json",
+  "team": "Ironbridge Pucks",
+  "season": "2026–27",
+  "coach": "Frank Halloran",
+  "sport": "hockey",
+  "formation": "standard",
+  "players": [
+    {
+      "number": 1,
+      "name": "Elliot Brandvold",
+      "positions": [
+        "G"
+      ]
+    },
+    {
+      "number": 30,
+      "name": "Mika Soderberg",
+      "positions": [
+        "G"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Cole Maddox",
+      "positions": [
+        "D"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Rune Aaltonen",
+      "positions": [
+        "D"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Trent Gillis",
+      "positions": [
+        "D"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Sven Kallio",
+      "positions": [
+        "D"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Dax Moreau",
+      "positions": [
+        "LW"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Jory Ellington",
+      "positions": [
+        "C"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Finn Haldane",
+      "positions": [
+        "RW"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Bram Oyelaran",
+      "positions": [
+        "LW"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Cass Whitmore",
+      "positions": [
+        "C"
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Ned Parrish",
+      "positions": [
+        "RW"
+      ]
+    },
+    {
+      "number": 22,
+      "name": "Arvid Lund",
+      "positions": [
+        "RW",
+        "LW"
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Pike Rourke",
+      "positions": [
+        "C"
+      ]
+    },
+    {
+      "number": 88,
+      "name": "Teo Ballard",
+      "positions": [
+        "LW"
+      ]
+    }
+  ],
+  "starters": {
+    "G": 1,
+    "LD": 4,
+    "RD": 5,
+    "LW": 9,
+    "C": 10,
+    "RW": 12
+  },
+  "captain": 10,
+  "match": {
+    "opponent": "Coldwater Kings",
+    "competition": "Midlands Division 2",
+    "date": "Sat 28 Nov 2026",
+    "kickoff": "18:45",
+    "venue": "Ironbridge Ice Rink",
+    "home": true
+  },
+  "tactics": [
+    "Forecheck with two forwards",
+    "Shoot from the point, screen in front"
+  ],
+  "theme": "touchline",
+  "paper": "a4",
+  "lang": "en"
+}

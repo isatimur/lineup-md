@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineup · Give your agent the squad, get lineup cards and a formation sheet to print.</title>
+<meta name="description" content="Give your agent the squad, get lineup cards and a formation sheet to print. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/lineup-md/">
+<meta name="theme-color" content="#2f6f24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lineup">
+<meta property="og:description" content="Give your agent the squad, get lineup cards and a formation sheet to print.">
+<meta property="og:url" content="https://isatimur.github.io/lineup-md/">
+<meta property="og:image" content="https://isatimur.github.io/lineup-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Lineup: a formation sheet and a bench card on striped grass.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="lineup-md home"><i aria-hidden="true">//</i>lineup-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="./" aria-current="page">Home</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="https://github.com/isatimur/lineup-md">GitHub</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#install">Get started</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Lineup</h1>
+        <p class="lede">Give your agent the squad, get lineup cards and a formation sheet to print.</p>
+        <svg class="swoosh" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M2 15C60 6 140 4 297 9C200 11 120 14 40 20C70 15 20 18 2 15Z" fill="currentColor"/></svg>
+        <p class="slogan">Squad in. Sheets out. Print and go.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/lineup-md"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>View on GitHub</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <a class="sheet sheet-pitch" href="examples/harbour-rovers-touchline.html"><img src="shots/touchline.jpg" width="1191" height="1685" alt="Formation sheet for a football team in a 4-3-3: eleven orange numbered discs on a striped pitch, with the lineup, bench and tactics beside it"></a>
+        <div class="board">
+          <span class="clip" aria-hidden="true"></span>
+          <a class="sheet" href="examples/harbour-rovers-touchline.html"><img src="shots/touchline-roster.jpg" width="1191" height="1685" alt="Season roster on a clipboard: sixteen players with the starting lineup marked"></a>
+        </div>
+        <span class="cone" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="What you get">
+    <div class="wrap">
+      <ul class="fact-row">
+        <li class="fact">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6"/><path d="M12 19h8"/></svg></span>
+          <div><h3>Zero-dependency CLI</h3><p>One Node script. No install step, no bloat. Run it with npx.</p></div>
+        </li>
+        <li class="fact">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1M15 13v1"/><circle cx="12" cy="3.5" r="1"/></svg></span>
+          <div><h3>Agent skill, out of the box</h3><p>Your agent asks for the squad, writes the JSON and checks it.</p></div>
+        </li>
+        <li class="fact">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
+          <div><h3>Open source</h3><p>MIT licence. Add a formation, tweak a theme, send a pull request.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" class="block" aria-labelledby="how-title">
+    <div class="wrap two-col">
+      <div>
+        <h2 id="how-title">Ask your agent</h2>
+        <blockquote class="ask">“Make the team sheet for Saturday. 4-3-3, Carver in goal, Strand captain. Print it on A4.”</blockquote>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Tell it the squad</h3><p>Names, numbers, positions, the formation and the match. The agent asks for what is missing and never invents a player.</p></div></li>
+        <li><div><h3>It writes and checks the JSON</h3><p><code>validate</code> catches a double shirt number, an empty position or a name that is too long, and says how to fix it.</p></div></li>
+        <li><div><h3>You print the pack</h3><p><code>render</code> writes one HTML file: formation sheet, order card, bench card with substitution log, and season roster.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pages" class="block" aria-labelledby="pages-title">
+    <div class="wrap">
+      <h2 id="pages-title">Every page of the pack</h2>
+      <p class="section-lede">One command, up to four pages. Every image on this site is real output from the engine. Open one to see the page itself.</p>
+      <ul class="gallery four"><li><figure><a class="shot" href="examples/harbour-rovers-touchline.html"><img src="shots/touchline-bench.jpg" width="1191" height="1685" loading="lazy" alt="Bench card: five substitutes and a five-row substitution log grid"></a><figcaption><b>Bench card</b>Substitutes and a substitution log.</figcaption></figure></li><li><figure><a class="shot" href="examples/marsh-hawks-touchline.html"><img src="shots/order-baseball.jpg" width="1191" height="1685" loading="lazy" alt="Baseball batting order card with a nine-inning scoring grid"></a><figcaption><b>Batting order</b>Nine batters, nine innings to score.</figcaption></figure></li><li><figure><a class="shot" href="examples/kestrel-spikers-touchline.html"><img src="shots/order-volleyball.jpg" width="1191" height="1685" loading="lazy" alt="Volleyball rotation chart: six courts, one for each rotation"></a><figcaption><b>Rotation order</b>All six rotations, server ringed.</figcaption></figure></li><li><figure><a class="shot" href="examples/old-quarry-rfc-touchline.html"><img src="shots/roster-rugby.jpg" width="1191" height="1685" loading="lazy" alt="Season roster for a rugby club in two columns with the starting fifteen marked"></a><figcaption><b>Season roster</b>Everyone on the squad, two columns when it is long.</figcaption></figure></li></ul>
+    </div>
+  </section>
+
+  <section id="themes" class="band" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Five themes</h2>
+      <p class="section-lede">Each theme has its own type, colour and pitch style. The same squad, five ways.</p>
+      <ul class="gallery five"><li><figure><a class="shot" href="examples/harbour-rovers-touchline.html"><img src="shots/touchline.jpg" width="1191" height="1685" loading="lazy" alt="Touchline theme: orange numbered discs on striped grass under a heavy italic condensed headline"></a><figcaption><b>Touchline</b>Coach's clipboard: heavy italic headline, orange discs on striped grass.</figcaption></figure></li><li><figure><a class="shot" href="examples/harbour-rovers-programme.html"><img src="shots/programme.jpg" width="1191" height="1685" loading="lazy" alt="Programme theme: navy pitch with gold discs and lines under a high-contrast serif headline"></a><figcaption><b>Programme</b>Matchday programme: Didone headline, navy pitch, gold discs.</figcaption></figure></li><li><figure><a class="shot" href="examples/harbour-rovers-chalkboard.html"><img src="shots/chalkboard.jpg" width="1191" height="1685" loading="lazy" alt="Chalkboard theme: chalk-white discs and lines on a slate board with hand lettering"></a><figcaption><b>Chalkboard</b>Dressing-room board: chalk lettering on slate.</figcaption></figure></li><li><figure><a class="shot" href="examples/harbour-rovers-blueprint.html"><img src="shots/blueprint.jpg" width="1191" height="1685" loading="lazy" alt="Blueprint theme: white linework on engineering blue paper with monospaced labels"></a><figcaption><b>Blueprint</b>Technical drawing: white linework on engineering blue.</figcaption></figure></li><li><figure><a class="shot" href="examples/harbour-rovers-scorebook.html"><img src="shots/scorebook.jpg" width="1191" height="1685" loading="lazy" alt="Scorebook theme: a black and white pitch with typewriter type for the club photocopier"></a><figcaption><b>Scorebook</b>Black on white typewriter type, ink-saving pitch.</figcaption></figure></li></ul>
+    </div>
+  </section>
+
+  <section id="examples" class="block" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Eight sports, one format</h2>
+      <p class="section-lede">Formations are data, and a test proves that no two positions overlap. The teams here are invented.</p>
+      <ul class="gallery seven"><li><figure><a class="shot" href="examples/harbour-rovers-touchline.html"><img src="shots/sport-football.jpg" width="1191" height="1685" loading="lazy" alt="Football formation sheet: a 4-3-3 with eleven numbered discs on a striped pitch"></a><figcaption><b>Football</b>Seven formations, from 4-4-2 to 3-4-3.</figcaption></figure></li><li><figure><a class="shot" href="examples/dockside-hoops-touchline.html"><img src="shots/sport-basketball.jpg" width="1191" height="1685" loading="lazy" alt="Basketball formation sheet: five numbered discs on a half court"></a><figcaption><b>Basketball</b>Half court, five positions.</figcaption></figure></li><li><figure><a class="shot" href="examples/marsh-hawks-touchline.html"><img src="shots/sport-baseball.jpg" width="1191" height="1685" loading="lazy" alt="Baseball formation sheet: nine fielders placed on the diamond"></a><figcaption><b>Baseball and softball</b>Diamond, nine fielders, batting order.</figcaption></figure></li><li><figure><a class="shot" href="examples/kestrel-spikers-touchline.html"><img src="shots/sport-volleyball.jpg" width="1191" height="1685" loading="lazy" alt="Volleyball formation sheet: six numbered discs on a half court"></a><figcaption><b>Volleyball</b>Six rotation positions and a rotation chart.</figcaption></figure></li><li><figure><a class="shot" href="examples/ironbridge-pucks-touchline.html"><img src="shots/sport-hockey.jpg" width="1191" height="1685" loading="lazy" alt="Hockey formation sheet: six numbered discs on a rink"></a><figcaption><b>Hockey</b>Rink with six positions.</figcaption></figure></li><li><figure><a class="shot" href="examples/old-quarry-rfc-touchline.html"><img src="shots/sport-rugby.jpg" width="1191" height="1685" loading="lazy" alt="Rugby formation sheet: fifteen numbered discs on a pitch"></a><figcaption><b>Rugby</b>Fifteen positions, or sevens.</figcaption></figure></li><li><figure><a class="shot" href="examples/najma-united-touchline.html"><img src="shots/sport-arabic.jpg" width="1191" height="1685" loading="lazy" alt="Arabic formation sheet with Arabic names on the disc labels"></a><figcaption><b>Right to left</b>Arabic team and names, set right to left.</figcaption></figure></li></ul>
+    </div>
+  </section>
+
+  <section id="install" class="block" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/lineup-md
+/plugin install lineup-md@lineup-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/lineup-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/lineup-md render squad.json --out squad.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark"><i aria-hidden="true" style="color:var(--accent)">//</i>lineup-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/lineup-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

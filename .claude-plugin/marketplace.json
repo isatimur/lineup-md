@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "lineup-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Give your agent the squad, get lineup cards and a formation sheet to print. Install via /plugin marketplace add isatimur/lineup-md or npx skills add isatimur/lineup-md.",
+  "plugins": [
+    {
+      "name": "lineup-md",
+      "source": "./",
+      "description": "lineup-md skill: squad → JSON → validate → theme previews → formation sheet, order card, bench card and roster as one print-ready HTML file.",
+      "homepage": "https://isatimur.github.io/lineup-md/",
+      "license": "MIT",
+      "keywords": ["lineup", "team-sheet", "formation", "sports", "print", "agent-skill"]
+    }
+  ]
+}

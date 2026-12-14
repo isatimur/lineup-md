@@ -1,0 +1,157 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/lineup-md/main/schema/lineup-md.schema.json",
+  "team": "Harbour Rovers",
+  "season": "2026–27",
+  "coach": "Dana Whitlock",
+  "sport": "football",
+  "formation": "4-3-3",
+  "players": [
+    {
+      "number": 1,
+      "name": "Milo Carver",
+      "positions": [
+        "GK"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Jonas Pell",
+      "positions": [
+        "RB"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Tariq Holm",
+      "positions": [
+        "LB"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Ewan Strand",
+      "positions": [
+        "CB"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Rafe Moran",
+      "positions": [
+        "CB"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Idris Kemp",
+      "positions": [
+        "DM",
+        "CM"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Leo Marsden",
+      "positions": [
+        "RW"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Oskar Vane",
+      "positions": [
+        "CM"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Teodor Blake",
+      "positions": [
+        "ST"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Callum Reyes",
+      "positions": [
+        "CM",
+        "AM"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Nico Ashby",
+      "positions": [
+        "LW"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Sam Pryor",
+      "positions": [
+        "GK"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Hugo Fenn",
+      "positions": [
+        "CB",
+        "RB"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Arlo Dunne",
+      "positions": [
+        "CM"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Femi Okoro",
+      "positions": [
+        "RW",
+        "LW"
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Bas Linden",
+      "positions": [
+        "ST"
+      ]
+    }
+  ],
+  "starters": {
+    "GK": 1,
+    "RB": 2,
+    "RCB": 5,
+    "LCB": 4,
+    "LB": 3,
+    "RCM": 10,
+    "CM": 6,
+    "LCM": 8,
+    "RW": 7,
+    "ST": 9,
+    "LW": 11
+  },
+  "captain": 4,
+  "match": {
+    "opponent": "Millbrook Athletic",
+    "competition": "County League, round 9",
+    "date": "Sat 17 Oct 2026",
+    "kickoff": "15:00",
+    "venue": "Quayside Park",
+    "home": true
+  },
+  "tactics": [
+    "High press after a lost ball",
+    "Quick transitions down the wings",
+    "Full backs overlap on the left",
+    "Set pieces: near post flick"
+  ],
+  "theme": "touchline",
+  "paper": "a4",
+  "lang": "en"
+}

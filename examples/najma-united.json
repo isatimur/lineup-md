@@ -1,0 +1,131 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/lineup-md/main/schema/lineup-md.schema.json",
+  "team": "نجمة المدينة",
+  "season": "٢٠٢٦",
+  "coach": "ليلى الحداد",
+  "sport": "football",
+  "formation": "4-4-2",
+  "players": [
+    {
+      "number": 1,
+      "name": "سامر الخطيب",
+      "positions": [
+        "GK"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "ياسر منصور",
+      "positions": [
+        "RB"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "كريم النجار",
+      "positions": [
+        "LB"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "طارق سليم",
+      "positions": [
+        "CB"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "هشام عيسى",
+      "positions": [
+        "CB"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "وليد حمدان",
+      "positions": [
+        "CM"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "ماهر زيدان",
+      "positions": [
+        "RM"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "نبيل الفارس",
+      "positions": [
+        "CM"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "عادل صالح",
+      "positions": [
+        "ST"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "فادي رضا",
+      "positions": [
+        "LM"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "رامي جبر",
+      "positions": [
+        "ST"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "بلال قاسم",
+      "positions": [
+        "GK"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "زياد شاهين",
+      "positions": [
+        "CB"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "أنس بكر",
+      "positions": [
+        "CM"
+      ]
+    }
+  ],
+  "starters": {
+    "GK": 1,
+    "RB": 2,
+    "RCB": 5,
+    "LCB": 4,
+    "LB": 3,
+    "RM": 7,
+    "RCM": 8,
+    "LCM": 6,
+    "LM": 10,
+    "RS": 9,
+    "LS": 11
+  },
+  "captain": 4,
+  "match": {
+    "opponent": "أبناء الميناء",
+    "date": "السبت ٢٤ أكتوبر",
+    "kickoff": "17:00",
+    "venue": "ملعب الواحة"
+  },
+  "theme": "touchline",
+  "paper": "a4",
+  "lang": "ar"
+}

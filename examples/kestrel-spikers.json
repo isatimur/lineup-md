@@ -1,0 +1,115 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/lineup-md/main/schema/lineup-md.schema.json",
+  "team": "Kestrel Spikers",
+  "season": "2026–27",
+  "coach": "Marta Lindqvist",
+  "sport": "volleyball",
+  "formation": "5-1",
+  "players": [
+    {
+      "number": 1,
+      "name": "Ines Roca",
+      "positions": [
+        "S"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Hana Kovac",
+      "positions": [
+        "OH"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Yara Beck",
+      "positions": [
+        "MB"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Lena Duarte",
+      "positions": [
+        "OP"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Mina Sato",
+      "positions": [
+        "OH"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Tess Albrecht",
+      "positions": [
+        "MB"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Zoe Marchetti",
+      "positions": [
+        "L"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Pia Hartmann",
+      "positions": [
+        "S",
+        "OP"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Aya Nakamura",
+      "positions": [
+        "OH"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Clara Vidal",
+      "positions": [
+        "MB"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Rosa Idowu",
+      "positions": [
+        "OP"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Eva Lindahl",
+      "positions": [
+        "L"
+      ]
+    }
+  ],
+  "starters": {
+    "P1": 1,
+    "P2": 3,
+    "P3": 5,
+    "P4": 6,
+    "P5": 8,
+    "P6": 9
+  },
+  "captain": 1,
+  "match": {
+    "opponent": "Alder Valley VC",
+    "competition": "Regional Cup, semi-final",
+    "date": "Sat 6 Feb 2027",
+    "kickoff": "16:00",
+    "venue": "Kestrel Gymnasium",
+    "home": true
+  },
+  "theme": "touchline",
+  "paper": "a4",
+  "lang": "en"
+}
